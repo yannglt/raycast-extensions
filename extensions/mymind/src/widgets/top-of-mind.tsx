@@ -1,13 +1,15 @@
 import { Action, ActionPanel, Icon, Widget } from "@raycast/api";
 import { usePinnedObjects } from "../use-pins";
-import { CardItem, openView } from "./shared";
+import { CardItem, openView, useCardPreviews } from "./shared";
 
 export default function TopOfMindWidget() {
-  const { objects, isLoading, error, refresh } = usePinnedObjects(true);
+  const { scope, objects, isLoading, error, refresh } = usePinnedObjects(true);
+  const pins = objects.slice(0, 12);
+  const { previews, loadingPreviews } = useCardPreviews(scope, pins);
   return (
     <Widget.List
       layout="rows"
-      isLoading={isLoading}
+      isLoading={isLoading || loadingPreviews}
       actions={
         <ActionPanel>
           <Action title="Show Top of Mind" icon={Icon.Pin} onAction={() => openView("top-of-mind")} />
@@ -19,8 +21,8 @@ export default function TopOfMindWidget() {
         title={error ? "Couldn't load pins" : "No pinned cards"}
         subtitle={error ? "Refresh to try again" : "Add an item to Top of Mind"}
       />
-      {objects.slice(0, 12).map((item) => (
-        <CardItem key={item.id} item={item} />
+      {pins.map((item) => (
+        <CardItem key={item.id} item={item} preview={previews[item.id]} />
       ))}
     </Widget.List>
   );

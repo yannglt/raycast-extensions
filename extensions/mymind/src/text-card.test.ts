@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getQuotation, textCard } from "./text-card";
+import { getQuotation, getTextCard, textCard } from "./text-card";
 import { MyMindObjectSchema } from "./types";
 
 test("quotations use the original prose and attribution", () => {
@@ -30,6 +30,7 @@ test("quotations use the original prose and attribution", () => {
       },
     },
   });
+  assert.equal(getTextCard(item), textCard("First line\nSecond", true));
   assert.deepEqual(getQuotation(item), { name: "Author", body: "First line\nSecond" });
   assert.equal(getQuotation({ ...item, mainEntity: undefined }), undefined);
 });
@@ -40,4 +41,16 @@ test("preview text is escaped and only truncated when needed", () => {
   assert.doesNotMatch(preview, /…/);
   assert.match(decodeURIComponent(textCard("one\ntwo\nthree\nfour\nfive\nsix\nseven", false)!), /six…/);
   assert.equal(textCard(" ", false), undefined);
+});
+
+test("grid and widget previews share the note renderer and leave media to thumbnails", () => {
+  const item = MyMindObjectSchema.parse({
+    id: "n",
+    created: "",
+    modified: "",
+    bumped: "",
+    content: { type: "text", body: "**Hello**" },
+  });
+  assert.equal(getTextCard(item), textCard("Hello", false));
+  assert.equal(getTextCard({ ...item, content: undefined }), undefined);
 });

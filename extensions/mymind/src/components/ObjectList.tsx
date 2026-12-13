@@ -1,4 +1,4 @@
-import { getQuotation, textCard } from "../text-card";
+import { getQuotation, getTextCard } from "../text-card";
 import { usePinnedObjects } from "../use-pins";
 import { Action, ActionPanel, Color, Grid, Icon, List, getPreferenceValues } from "@raycast/api";
 import { getFavicon, showFailureToast, useCachedPromise } from "@raycast/utils";
@@ -274,11 +274,7 @@ export function ObjectList(props: {
         ) : null}
         {filteredObjects.map((item) => {
           const quote = props.topOfMind ? getQuotation(item) : undefined;
-          const note =
-            props.topOfMind && getObjectKind(item) === "note" && typeof item.content?.body === "string"
-              ? item.content.body
-              : undefined;
-          const card = quote ? textCard(quote.body, true) : note ? textCard(note, false) : undefined;
+          const card = props.topOfMind ? getTextCard(item, quote) : undefined;
           const subtitle = quote
             ? "Quote"
             : (getObjectSubtitle(item) ?? (props.topOfMind ? getObjectTypeLabel(item) : undefined));
