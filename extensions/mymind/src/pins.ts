@@ -28,3 +28,12 @@ export async function resolvePins(
     return object && !object.deleted ? [object] : [];
   });
 }
+
+export function pinIndex(objects: MyMindObject[], selectedId: string, offset: -1 | 0 | 1 = 0) {
+  if (!objects.length) return -1;
+  const current = Math.max(
+    0,
+    objects.findIndex((item) => item.id === selectedId),
+  );
+  return (current + offset + objects.length) % objects.length;
+}

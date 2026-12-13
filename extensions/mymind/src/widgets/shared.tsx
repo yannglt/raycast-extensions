@@ -51,12 +51,13 @@ export function CardActions({ item }: { item: MyMindObject }) {
   );
 }
 
-export function CardItem({ item, preview }: { item: MyMindObject; preview?: string }) {
+export function CardItem({ item, preview, position }: { item: MyMindObject; preview?: string; position?: string }) {
   const { title, subtitle, artwork } = cardPresentation(item, preview);
   return (
     <Widget.List.Item
       id={item.id}
       title={title}
+      subtitle={position}
       icon={{ value: artwork, tooltip: subtitle }}
       actions={
         <ActionPanel>

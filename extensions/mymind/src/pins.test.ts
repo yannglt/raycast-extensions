@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parsePins, resolvePins } from "./pins";
+import { parsePins, pinIndex, resolvePins } from "./pins";
 import { MyMindObjectSchema } from "./types";
 
 function object(id: string, deleted?: string) {
@@ -39,4 +39,21 @@ test("malformed pins and failed object requests do not look like an empty list",
     }),
     /offline/,
   );
+});
+
+test("widget navigation follows saved order and wraps beyond twelve pins", () => {
+  const objects = Array.from({ length: 17 }, (_, i) => object(String(i)));
+  assert.equal(pinIndex(objects, "0", -1), 16);
+  assert.equal(pinIndex(objects, "16", 1), 0);
+  assert.equal(pinIndex(objects, "11", 1), 12);
+  assert.equal(pinIndex(objects, "12", -1), 11);
+});
+
+test("widget selection follows a reordered pin and falls back when removed", () => {
+  const objects = [object("b"), object("a")];
+  assert.equal(pinIndex(objects, "a"), 1);
+  assert.equal(pinIndex(objects.reverse(), "a"), 0);
+  assert.equal(pinIndex(objects, "missing"), 0);
+  assert.equal(pinIndex([object("a")], "a", -1), 0);
+  assert.equal(pinIndex([], "a"), -1);
 });
