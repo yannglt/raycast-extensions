@@ -25,7 +25,7 @@ Search, save, upload, and organize your mymind library with the official mymind 
 
 Open **Manage Widgets** in Raycast and select either widget. Both use your existing mymind key, including read-only keys.
 
-- **Top of Mind** shows one pin at a time in saved order. Select the widget and use **⌘[** and **⌘]** to move between pins. Press **Return** for details or choose **Show Top of Mind** from the action panel for the full grid.
+- **Top of Mind** shows one pin at a time with artwork in saved order. Select the widget and use **⌘[** and **⌘]** to move between pins, or **⌘P** to play or pause a slideshow. Press **Return** for details or choose **Show Top of Mind** from the action panel for the full grid.
 - **Rediscover** shows one saved card at a time. It samples up to 100 cards from a random year in the previous six years, falling back to recent saves when needed. It refreshes hourly. Choose **Rediscover Another Card** to shuffle sooner. With Rediscover selected, use **⌘P** or **Play** in the action panel to start or pause a slideshow. Each preview stays visible for 15 seconds while the widget is active.
 
 Card previews, titles and excerpts appear in Root Search whenever your widgets are visible.

@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Icon, launchCommand, LaunchType, Widget } from "@raycast/api";
+import { Action, Icon, launchCommand, LaunchType } from "@raycast/api";
 import { showFailureToast, usePromise } from "@raycast/utils";
 import { getObjectDisplayTitle } from "../display-title";
 import { getMymindObjectUrl, getObjectIcon, getObjectSubtitle, getObjectTypeLabel } from "../helpers";
@@ -48,22 +48,5 @@ export function CardActions({ item }: { item: MyMindObject }) {
       <Action title="Show Details" icon={Icon.Sidebar} onAction={() => openView("search-mymind", item.id)} />
       <Action.OpenInBrowser title="Open in mymind" url={getMymindObjectUrl(item.id)} />
     </>
-  );
-}
-
-export function CardItem({ item, preview, position }: { item: MyMindObject; preview?: string; position?: string }) {
-  const { title, subtitle, artwork } = cardPresentation(item, preview);
-  return (
-    <Widget.List.Item
-      id={item.id}
-      title={title}
-      subtitle={position}
-      icon={{ value: artwork, tooltip: subtitle }}
-      actions={
-        <ActionPanel>
-          <CardActions item={item} />
-        </ActionPanel>
-      }
-    />
   );
 }
