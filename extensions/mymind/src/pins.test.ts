@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parsePins, pinIndex, resolvePins } from "./pins";
+import { parsePins, pinPage, resolvePins } from "./pins";
 import { MyMindObjectSchema } from "./types";
 
 function object(id: string, deleted?: string) {
@@ -41,19 +41,17 @@ test("malformed pins and failed object requests do not look like an empty list",
   );
 });
 
-test("widget navigation follows saved order and wraps beyond twelve pins", () => {
+test("widget pages keep saved order and wrap around a partial last page", () => {
   const objects = Array.from({ length: 17 }, (_, i) => object(String(i)));
-  assert.equal(pinIndex(objects, "0", -1), 16);
-  assert.equal(pinIndex(objects, "16", 1), 0);
-  assert.equal(pinIndex(objects, "11", 1), 12);
-  assert.equal(pinIndex(objects, "12", -1), 11);
+  assert.deepEqual(pinPage(objects, "0", -1), objects.slice(15));
+  assert.deepEqual(pinPage(objects, "15", 1), objects.slice(0, 3));
+  assert.deepEqual(pinPage(objects, "10", 1), objects.slice(12, 15));
+  assert.deepEqual(pinPage(objects, "12", -1), objects.slice(9, 12));
 });
 
-test("widget selection follows a reordered pin and falls back when removed", () => {
-  const objects = [object("b"), object("a")];
-  assert.equal(pinIndex(objects, "a"), 1);
-  assert.equal(pinIndex(objects.reverse(), "a"), 0);
-  assert.equal(pinIndex(objects, "missing"), 0);
-  assert.equal(pinIndex([object("a")], "a", -1), 0);
-  assert.equal(pinIndex([], "a"), -1);
+test("widget finds the page of a moved pin and handles removed pins and empty lists", () => {
+  const objects = ["b", "c", "d", "a"].map((id) => object(id));
+  assert.deepEqual(pinPage(objects, "a"), [objects[3]]);
+  assert.deepEqual(pinPage(objects, "missing"), objects.slice(0, 3));
+  assert.deepEqual(pinPage([], "a"), []);
 });

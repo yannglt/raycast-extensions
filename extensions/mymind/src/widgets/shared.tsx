@@ -1,4 +1,4 @@
-import { Action, Icon, launchCommand, LaunchType } from "@raycast/api";
+import { Action, ActionPanel, Icon, launchCommand, LaunchType, Widget } from "@raycast/api";
 import { showFailureToast, usePromise } from "@raycast/utils";
 import { getObjectDisplayTitle } from "../display-title";
 import { getMymindObjectUrl, getObjectIcon, getObjectSubtitle, getObjectTypeLabel } from "../helpers";
@@ -30,7 +30,7 @@ export function useCardPreviews(scope: string, items: MyMindObject[]) {
   return { previews: data?.scope === scope ? data.urls : {}, loadingPreviews: ids.length > 0 && isLoading };
 }
 
-export function cardPresentation(item: MyMindObject, preview?: string) {
+function cardPresentation(item: MyMindObject, preview?: string) {
   const quote = getQuotation(item);
   const note = typeof item.content?.body === "string" ? item.content.body.trim() : "";
   const title = quote ? "“" + quote.body + "”" : item.title?.trim() || note || getObjectDisplayTitle(item);
@@ -42,11 +42,32 @@ export function cardPresentation(item: MyMindObject, preview?: string) {
   };
 }
 
-export function CardActions({ item }: { item: MyMindObject }) {
+export function CardItem({
+  item,
+  preview,
+  showSource = false,
+}: {
+  item: MyMindObject;
+  preview?: string;
+  showSource?: boolean;
+}) {
+  const { title, subtitle, artwork } = cardPresentation(item, preview);
+  const date = new Date(item.created);
+  const month = Number.isFinite(date.getTime())
+    ? date.toLocaleDateString(undefined, { month: "short", year: "numeric" })
+    : undefined;
   return (
-    <>
-      <Action title="Show Details" icon={Icon.Sidebar} onAction={() => openView("search-mymind", item.id)} />
-      <Action.OpenInBrowser title="Open in mymind" url={getMymindObjectUrl(item.id)} />
-    </>
+    <Widget.List.Item
+      id={item.id}
+      title={title}
+      icon={{ value: artwork, tooltip: subtitle }}
+      subtitle={showSource ? [month, subtitle].filter(Boolean).join(" · ") : undefined}
+      actions={
+        <ActionPanel>
+          <Action title="Show Details" icon={Icon.Sidebar} onAction={() => openView("search-mymind", item.id)} />
+          <Action.OpenInBrowser title="Open in mymind" url={getMymindObjectUrl(item.id)} />
+        </ActionPanel>
+      }
+    />
   );
 }

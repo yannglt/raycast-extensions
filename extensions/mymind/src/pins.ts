@@ -29,11 +29,14 @@ export async function resolvePins(
   });
 }
 
-export function pinIndex(objects: MyMindObject[], selectedId: string, offset: -1 | 0 | 1 = 0) {
-  if (!objects.length) return -1;
-  const current = Math.max(
+export function pinPage(objects: MyMindObject[], selectedId: string, offset: -1 | 0 | 1 = 0) {
+  if (!objects.length) return [];
+  const size = 3;
+  const count = Math.ceil(objects.length / size);
+  const index = Math.max(
     0,
     objects.findIndex((item) => item.id === selectedId),
   );
-  return (current + offset + objects.length) % objects.length;
+  const page = (Math.floor(index / size) + offset + count) % count;
+  return objects.slice(page * size, (page + 1) * size);
 }

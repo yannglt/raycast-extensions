@@ -2,8 +2,8 @@
 
 ## [Widgets] - {PR_MERGE_DATE}
 
-- Preview images, links, notes and quotes in both widgets and play a slideshow in either widget
-- Browse pins one at a time in saved order and open their details from the Top of Mind widget
+- Preview images, links, notes and quotes in both widgets
+- Browse three pins per page in saved order and open their details from the Top of Mind widget
 - Revisit a saved card every hour or shuffle on demand with Rediscover
 
 ## [Top of Mind] - {PR_MERGE_DATE}
