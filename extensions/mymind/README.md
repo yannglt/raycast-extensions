@@ -21,6 +21,15 @@ Search, save, upload, and organize your mymind library with the official mymind 
 - `Save to mymind` saves links, notes, and files with optional tags, spaces, and attached notes.
 - `Show mymind Menu Bar` adds quick save, search, spaces, and open-mymind actions to the menu bar.
 
+## Widgets
+
+Open **Manage Widgets** in Raycast and select either widget. Both use your existing mymind key, including read-only keys.
+
+- **Top of Mind** shows up to 12 pins in saved order. Select a row for details or choose **Show Top of Mind** from the action panel for the full grid.
+- **Rediscover** shows one saved card at a time. It samples up to 100 cards from a random year in the previous six years, falling back to recent saves when needed. It refreshes hourly. Choose **Rediscover Another Card** to shuffle sooner.
+
+Widget titles and excerpts appear in Root Search whenever your widgets are visible.
+
 ## AI
 
 This is an AI Extension: you can chat with your mymind library through Raycast AI by mentioning `@mymind`. For example:

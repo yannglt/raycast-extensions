@@ -109,6 +109,20 @@
       ]
     }
   ],
+  "widgets": [
+    {
+      "name": "top-of-mind",
+      "title": "Top of Mind",
+      "description": "Open pinned mymind cards in their saved order",
+      "interval": "15m"
+    },
+    {
+      "name": "rediscover",
+      "title": "Rediscover",
+      "description": "Revisit a different saved card from mymind every hour",
+      "interval": "1h"
+    }
+  ],
   "tools": [
     {
       "name": "search-mymind",
@@ -308,7 +322,7 @@
     ]
   },
   "dependencies": {
-    "@raycast/api": "^2.11.1",
+    "@raycast/api": "^2.16.2",
     "@raycast/utils": "^2.3.3",
     "zod": "^4.6.7"
   },
