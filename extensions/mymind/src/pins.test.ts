@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parsePins, resolvePins } from "./pins";
+import { parsePins, pinPage, resolvePins } from "./pins";
 import { MyMindObjectSchema } from "./types";
 
 function object(id: string, deleted?: string) {
@@ -39,4 +39,19 @@ test("malformed pins and failed object requests do not look like an empty list",
     }),
     /offline/,
   );
+});
+
+test("widget pages keep saved order and wrap around a partial last page", () => {
+  const objects = Array.from({ length: 17 }, (_, i) => object(String(i)));
+  assert.deepEqual(pinPage(objects, "0", -1), objects.slice(15));
+  assert.deepEqual(pinPage(objects, "15", 1), objects.slice(0, 3));
+  assert.deepEqual(pinPage(objects, "10", 1), objects.slice(12, 15));
+  assert.deepEqual(pinPage(objects, "12", -1), objects.slice(9, 12));
+});
+
+test("widget finds the page of a moved pin and handles removed pins and empty lists", () => {
+  const objects = ["b", "c", "d", "a"].map((id) => object(id));
+  assert.deepEqual(pinPage(objects, "a"), [objects[3]]);
+  assert.deepEqual(pinPage(objects, "missing"), objects.slice(0, 3));
+  assert.deepEqual(pinPage([], "a"), []);
 });

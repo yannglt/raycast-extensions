@@ -1,3 +1,4 @@
+import { getObjectKind } from "./object-kind";
 import type { MyMindObject } from "./types";
 
 function prose(node: unknown): string {
@@ -83,4 +84,11 @@ export function textCard(body: string, quote: boolean) {
     : "";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 320 240"><rect width="320" height="240" fill="white"/>${marks}<g fill="${quote ? "#292f39" : "#101010"}" font-family="${quote ? "Georgia, serif" : "Helvetica Neue, sans-serif"}" font-size="${quote ? 24 : 21}" text-anchor="${quote ? "middle" : "start"}">${content}</g></svg>`;
   return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
+export function getTextCard(item: MyMindObject, quote = getQuotation(item)) {
+  if (quote) return textCard(quote.body, true);
+  if (getObjectKind(item) === "note" && typeof item.content?.body === "string") {
+    return textCard(item.content.body, false);
+  }
 }

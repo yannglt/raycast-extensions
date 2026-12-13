@@ -1,7 +1,11 @@
+import { LaunchProps } from "@raycast/api";
+import { ObjectDetail } from "./components/ObjectActions";
 import { listObjects, searchObjects } from "./api";
 import { ObjectList } from "./components/ObjectList";
 
-export default function SearchMymindCommand() {
+export default function SearchMymindCommand({ launchContext }: LaunchProps<{ launchContext: { objectId?: string } }>) {
+  const id = launchContext?.objectId;
+  if (typeof id === "string" && /^[a-zA-Z0-9_-]+$/.test(id)) return <ObjectDetail objectId={id} />;
   return (
     <ObjectList
       datasetKey="global"

@@ -28,3 +28,15 @@ export async function resolvePins(
     return object && !object.deleted ? [object] : [];
   });
 }
+
+export function pinPage(objects: MyMindObject[], selectedId: string, offset: -1 | 0 | 1 = 0) {
+  if (!objects.length) return [];
+  const size = 3;
+  const count = Math.ceil(objects.length / size);
+  const index = Math.max(
+    0,
+    objects.findIndex((item) => item.id === selectedId),
+  );
+  const page = (Math.floor(index / size) + offset + count) % count;
+  return objects.slice(page * size, (page + 1) * size);
+}

@@ -1,5 +1,11 @@
 # mymind Changelog
 
+## [Widgets] - {PR_MERGE_DATE}
+
+- Preview images, links, notes and quotes in both widgets
+- Browse three pins per page in saved order and open their details from the Top of Mind widget
+- Revisit a saved card every hour or shuffle on demand with Rediscover
+
 ## [Top of Mind] - {PR_MERGE_DATE}
 
 - Browse and filter a grid of pinned items in their saved order with the Top of Mind command
